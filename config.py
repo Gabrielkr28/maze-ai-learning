@@ -1,35 +1,35 @@
 """
-Todos os "botões" do experimento ficam aqui.
-Mude um valor, rode de novo e compare os resultados em resultados/historico.csv.
+All experiment "knobs" live here.
+Change a value, run again and compare the results in results/history.csv.
 """
 
-# ---------------- Labirinto ----------------
-LAB_LARGURA = 10          # nº de células na horizontal
-LAB_ALTURA = 7            # nº de células na vertical
-SEMENTE_LABIRINTO = 42    # mesma semente = mesmo labirinto (troque pra gerar outro)
-ATALHOS = 0.0             # 0.0 = labirinto perfeito (1 caminho só); 0.1 = abre ~10% de paredes extras
-TAMANHO_TILE = 40         # tamanho do quadradinho na tela (pixels)
+# ---------------- Maze ----------------
+MAZE_WIDTH = 10           # number of cells horizontally
+MAZE_HEIGHT = 7           # number of cells vertically
+MAZE_SEED = 42            # same seed = same maze (change it to generate another one)
+SHORTCUTS = 0.0           # 0.0 = perfect maze (single path); 0.1 = opens ~10% extra walls
+TILE_SIZE = 40            # size of each tile on screen (pixels)
 
-# ---------------- Evolução (algoritmo genético) ----------------
-POPULACAO = 60            # quantos carrinhos por geração (época)
-ELITE = 4                 # os N melhores passam intactos pra próxima geração (aparecem dourados)
-TORNEIO = 3               # tamanho do torneio na seleção dos pais
-TAXA_CROSSOVER = 0.7      # chance de um filho misturar 2 pais
-TAXA_MUTACAO = 0.10       # chance de cada peso sofrer mutação
-FORCA_MUTACAO = 0.30      # tamanho da mutação (desvio padrão do ruído)
-SEMENTE_GA = None         # None = aleatório a cada execução; um número = reprodutível
+# ---------------- Evolution (genetic algorithm) ----------------
+POPULATION = 60           # cars per generation (epoch)
+ELITE = 4                 # the N best pass unchanged to the next generation (shown in gold)
+TOURNAMENT = 3            # tournament size for parent selection
+CROSSOVER_RATE = 0.7      # chance that a child mixes 2 parents
+MUTATION_RATE = 0.10      # chance that each weight gets mutated
+MUTATION_STRENGTH = 0.30  # mutation size (standard deviation of the noise)
+GA_SEED = None            # None = random on every run; a number = reproducible
 
-# ---------------- Cérebro (rede neural) ----------------
-CAMADAS_OCULTAS = [12]    # neurônios por camada oculta. Ex: [8], [16], [12, 8]
-NUM_SENSORES = 7          # quantos "raios" de visão o carrinho tem
-ABERTURA_SENSORES = 180   # ângulo total coberto pelos sensores (graus)
-ALCANCE_SENSOR = 5.0      # até onde o sensor enxerga (em tiles)
-SENSOR_DIRECAO_SAIDA = False  # True = carrinho "sente" pra que lado fica a saída (uma bússola)
+# ---------------- Brain (neural network) ----------------
+HIDDEN_LAYERS = [12]      # neurons per hidden layer. E.g. [8], [16], [12, 8]
+NUM_SENSORS = 7           # how many vision "rays" the car has
+SENSOR_SPREAD = 180       # total angle covered by the sensors (degrees)
+SENSOR_RANGE = 5.0        # how far a sensor can see (in tiles)
+EXIT_COMPASS = False      # True = the car "feels" which direction the exit is
 
-# ---------------- Carrinho / física ----------------
-VEL_MAX = 3.0             # tiles por segundo
-GIRO_MAX = 220.0          # graus por segundo
-RAIO_CARRO = 0.22         # tamanho do carrinho (em tiles; corredor = 1.0)
-TEMPO_MAX = 120.0         # segundos de simulação por geração
-TEMPO_SEM_PROGRESSO = 25.0  # morre se ficar esse tempo sem se aproximar da saída (beco maior leva ~21s)
-DT = 1 / 30               # passo da simulação (segundos)
+# ---------------- Car / physics ----------------
+MAX_SPEED = 3.0           # tiles per second
+MAX_TURN = 220.0          # degrees per second
+CAR_RADIUS = 0.22         # car size (in tiles; a corridor is 1.0)
+MAX_TIME = 120.0          # simulated seconds per generation
+NO_PROGRESS_TIMEOUT = 25.0  # dies after this long without getting closer to the exit (biggest dead end takes ~21s)
+DT = 1 / 30               # simulation time step (seconds)

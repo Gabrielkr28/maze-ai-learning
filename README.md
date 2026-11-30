@@ -37,25 +37,24 @@ pip install -r requirements.txt
 | Command | What it does |
 |---|---|
 | `python main.py` | Train while watching on screen |
-| `python main.py --sem-tela -g 200` | Fast headless training for 200 generations |
-| `python main.py --continuar` | Resume the saved training |
-| `python main.py --assistir` | Watch the best saved brain drive |
-| `python main.py --assistir --semente 7` | Test the champion on a maze it has never seen |
+| `python main.py --headless -g 200` | Fast training without a window, 200 generations |
+| `python main.py --resume` | Continue the saved training |
+| `python main.py --watch` | Watch the best saved brain drive |
+| `python main.py --watch --seed 7` | Test the champion on a maze it has never seen |
 
-Flags: `--sem-tela` = headless, `-g / --geracoes` = number of generations,
-`--continuar` = continue, `--assistir` = watch, `--semente` = maze seed.
+Options can be combined, e.g. `python main.py --resume --headless -g 100`.
 
 **Keyboard (window mode):** `SPACE` pause · `+` / `-` simulation speed · `S` toggle sensors ·
 `N` skip generation · `ESC` quit (progress is saved every generation).
 
 ## Results
 
-Everything is written to `resultados/`:
+Everything is written to `results/`:
 
-- `historico.csv` — one row per generation: best/average fitness, how many escaped, best time,
+- `history.csv` — one row per generation: best/average fitness, how many escaped, best time,
   best progress %, how many crashed, real seconds spent.
-- `melhor_cerebro.npz` — weights of the best brain of the last generation.
-- `populacao.npz` — the whole population (used by `--continuar`).
+- `best_brain.npz` — weights of the best brain of the last generation.
+- `population.npz` — the whole population (used by `--resume`).
 
 ## Experimenting
 
@@ -63,17 +62,17 @@ All knobs live in [`config.py`](config.py):
 
 | Setting | Effect |
 |---|---|
-| `LAB_LARGURA`, `LAB_ALTURA`, `SEMENTE_LABIRINTO` | Maze size and layout |
-| `ATALHOS` | `0.0` = perfect maze (single path); `0.1` opens ~10% extra walls, creating loops |
-| `POPULACAO`, `ELITE`, `TORNEIO` | Population size and selection pressure |
-| `TAXA_MUTACAO`, `FORCA_MUTACAO`, `TAXA_CROSSOVER` | How much offspring differ from parents |
-| `CAMADAS_OCULTAS` | Hidden layers, e.g. `[8]`, `[16]`, `[12, 8]` |
-| `NUM_SENSORES`, `ABERTURA_SENSORES`, `ALCANCE_SENSOR` | What the car can see |
-| `SENSOR_DIRECAO_SAIDA` | `True` gives the car a "compass" pointing to the exit |
-| `TEMPO_SEM_PROGRESSO`, `TEMPO_MAX` | How long a car may wander before being removed |
+| `MAZE_WIDTH`, `MAZE_HEIGHT`, `MAZE_SEED` | Maze size and layout |
+| `SHORTCUTS` | `0.0` = perfect maze (single path); `0.1` opens ~10% extra walls, creating loops |
+| `POPULATION`, `ELITE`, `TOURNAMENT` | Population size and selection pressure |
+| `MUTATION_RATE`, `MUTATION_STRENGTH`, `CROSSOVER_RATE` | How much offspring differ from parents |
+| `HIDDEN_LAYERS` | Hidden layers, e.g. `[8]`, `[16]`, `[12, 8]` |
+| `NUM_SENSORS`, `SENSOR_SPREAD`, `SENSOR_RANGE` | What the car can see |
+| `EXIT_COMPASS` | `True` gives the car a "compass" pointing to the exit |
+| `NO_PROGRESS_TIMEOUT`, `MAX_TIME` | How long a car may wander before being removed |
 
 Changing the network shape (hidden layers, sensors or compass) makes old saves incompatible —
-start a fresh run without `--continuar`.
+start a fresh run without `--resume`.
 
 ### Lessons so far
 
@@ -85,10 +84,10 @@ start a fresh run without `--continuar`.
 ## Project structure
 
 ```
-main.py          training loop, window rendering, headless mode, saving/loading
-config.py        all experiment parameters
-labirinto.py     maze generation, sensor raycasting (DDA), corridor distance map
-carrinho.py      car physics, sensors and fitness
-rede_neural.py   the neural network (weights = genome)
-genetico.py      selection, crossover and mutation
+main.py             training loop, window rendering, headless mode, saving/loading
+config.py           all experiment parameters
+maze.py             maze generation, sensor raycasting (DDA), corridor distance map
+car.py              car physics, sensors and fitness
+neural_network.py   the neural network (weights = genome)
+genetics.py         selection, crossover and mutation
 ```
